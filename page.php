@@ -1,0 +1,1 @@
+<?php get_header(); while ( have_posts() ) : the_post(); ?><main id="main"><header class="page-hero wrap"><span class="eyebrow">PAGE</span><h1><?php the_title(); ?></h1></header><div class="wrap section tight prose"><?php the_content(); ?></div></main><?php endwhile; get_footer(); ?>

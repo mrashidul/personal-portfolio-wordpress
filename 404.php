@@ -1,0 +1,1 @@
+<?php get_header(); ?><main id="main"><section class="page-hero wrap"><span class="eyebrow">404 / PAGE NOT FOUND</span><h1>That page is <em>missing.</em></h1><p>Try the portfolio homepage or explore selected work.</p><a class="button primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">Back home ↗</a></section></main><?php get_footer(); ?>
