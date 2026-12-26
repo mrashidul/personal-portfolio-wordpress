@@ -29,5 +29,9 @@ Manrope font: Mikhail Sharanda, SIL Open Font License 1.1. Source: https://www.s
 JetBrains Mono font: JetBrains, SIL Open Font License 1.1. Source: https://www.jetbrains.com/lp/mono/
 
 == Changelog ==
+= 1.0.1 =
+* Improve editor styles, threaded comments and post tags.
+* Add WordPress-generated content styles and block alignment support.
+
 = 1.0.0 =
 * Initial release.
