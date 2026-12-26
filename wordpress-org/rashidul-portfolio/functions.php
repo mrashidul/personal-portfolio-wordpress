@@ -9,6 +9,8 @@ function rashidul_portfolio_setup() {
     add_theme_support( 'responsive-embeds' );
     add_theme_support( 'align-wide' );
     add_theme_support( 'wp-block-styles' );
+    add_theme_support( 'custom-header', array( 'width' => 1600, 'height' => 420, 'flex-width' => true, 'flex-height' => true ) );
+    add_theme_support( 'custom-background', array( 'default-color' => 'f8fafc' ) );
     add_editor_style( 'assets/css/editor.css' );
     add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
     register_nav_menus( array( 'primary' => __( 'Primary menu', 'rashidul-portfolio' ) ) );
@@ -45,3 +47,31 @@ function rashidul_portfolio_initial_theme() {
     <?php
 }
 add_action( 'wp_head', 'rashidul_portfolio_initial_theme', 1 );
+
+/** Optional footer widgets and editor details. */
+function rashidul_portfolio_widgets() {
+    register_sidebar( array(
+        'name' => __( 'Footer widgets', 'rashidul-portfolio' ),
+        'id' => 'footer-widgets',
+        'description' => __( 'Optional content shown above the footer.', 'rashidul-portfolio' ),
+        'before_widget' => '<section id="%1$s" class="widget %2$s">',
+        'after_widget' => '</section>',
+        'before_title' => '<h2 class="widget-title">',
+        'after_title' => '</h2>',
+    ) );
+}
+add_action( 'widgets_init', 'rashidul_portfolio_widgets' );
+
+function rashidul_portfolio_blocks() {
+    register_block_style( 'core/image', array(
+        'name' => 'editorial-frame',
+        'label' => __( 'Editorial frame', 'rashidul-portfolio' ),
+    ) );
+    register_block_pattern( 'rashidul-portfolio/editorial-introduction', array(
+        'title' => __( 'Editorial introduction', 'rashidul-portfolio' ),
+        'description' => __( 'A concise introduction with a heading and paragraph.', 'rashidul-portfolio' ),
+        'categories' => array( 'text' ),
+        'content' => '<!-- wp:group {"className":"editorial-introduction"} --><div class="wp-block-group editorial-introduction"><!-- wp:heading --><h2>' . esc_html__( 'A little about this work', 'rashidul-portfolio' ) . '</h2><!-- /wp:heading --><!-- wp:paragraph --><p>' . esc_html__( 'Introduce your approach, your work, and the ideas behind it.', 'rashidul-portfolio' ) . '</p><!-- /wp:paragraph --></div><!-- /wp:group -->',
+    ) );
+}
+add_action( 'init', 'rashidul_portfolio_blocks' );
