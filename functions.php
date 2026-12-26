@@ -62,6 +62,13 @@ function rashidul_content_types() {
     ) );
 }
 add_action( 'init', 'rashidul_content_types' );
+add_filter( 'pre_handle_404', function ( $preempt, $query ) {
+    if ( $query->is_main_query() && $query->is_post_type_archive( 'portfolio_project' ) ) {
+        status_header( 200 );
+        return true;
+    }
+    return $preempt;
+}, 10, 2 );
 
 function rashidul_meta() {
     if ( is_admin() ) { return; }
