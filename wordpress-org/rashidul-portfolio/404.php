@@ -1,0 +1,1 @@
+<?php get_header(); ?><main id="main"><section class="page-hero wrap"><span class="eyebrow">404</span><h1><?php esc_html_e( 'That page is missing.', 'rashidul-portfolio' ); ?></h1><p><?php esc_html_e( 'Try the home page or search for what you need.', 'rashidul-portfolio' ); ?></p><?php get_search_form(); ?></section></main><?php get_footer(); ?>
